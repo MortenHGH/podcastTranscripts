@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Podcast Intelligence System
-Monitors health/fitness/longevity podcasts, extracts actionable advice via Claude.
+Monitors health/fitness/longevity podcasts, extracts actionable advice via Gemini.
 
 Usage:
   python main.py run                    # Check for new episodes and process them
@@ -77,7 +77,7 @@ def run_pipeline(config: dict, dry_run: bool = False, force: bool = False, limit
             continue
 
         word_count = len(transcript.split())
-        print(f"  Transcript: {word_count:,} words. Sending to Claude...")
+        print(f"  Transcript: {word_count:,} words. Sending to Gemini...")
 
         analysis = analyzer.analyze(ep, transcript)
 
@@ -174,13 +174,14 @@ def main():
     config = load_config(config_path)
 
     # Resolve API key from environment (preferred) or config
-    api_key = os.environ.get("ANTHROPIC_API_KEY") or config.get("anthropic", {}).get("api_key", "")
+    api_key = os.environ.get("GEMINI_API_KEY") or config.get("gemini", {}).get("api_key", "")
     if not api_key or api_key.startswith("${"):
-        print("ERROR: ANTHROPIC_API_KEY environment variable is not set.")
-        print("  Export it with:  export ANTHROPIC_API_KEY=sk-ant-...")
+        print("ERROR: GEMINI_API_KEY environment variable is not set.")
+        print("  Get a free key at: https://aistudio.google.com/app/apikey")
+        print("  Export it with:    export GEMINI_API_KEY=AIza-...")
         sys.exit(1)
 
-    config["anthropic"]["api_key"] = api_key
+    config["gemini"]["api_key"] = api_key
 
     # Dispatch
     if args.command == "run" or args.command is None:

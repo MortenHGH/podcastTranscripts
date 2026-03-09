@@ -1,6 +1,6 @@
 # Podcast Intelligence System
 
-Monitors 9 top health/fitness/longevity podcasts, extracts actionable advice using Claude, and sends push notifications via ntfy.sh when new content is processed.
+Monitors 9 top health/fitness/longevity podcasts, extracts actionable advice using Google Gemini (free tier), and sends push notifications via ntfy.sh when new content is processed.
 
 ## Podcasts Monitored
 
@@ -39,8 +39,8 @@ git clone <this-repo>
 cd lifeOptimizationAdvice
 bash setup_pi.sh
 
-# Edit your API key
-nano .env   # Add: ANTHROPIC_API_KEY=sk-ant-...
+# Edit your API key (free at aistudio.google.com/app/apikey)
+nano .env   # Add: GEMINI_API_KEY=AIza-...
 
 # Edit your ntfy topic (make it private/unique)
 nano config.yaml  # Change ntfy.topic
@@ -73,16 +73,15 @@ python main.py analyze-file transcript.txt --podcast "Huberman Lab" --title "Sle
 python main.py update-summary
 ```
 
-## Cost Estimate
+## Cost
 
-Using `claude-sonnet-4-6` (~$3/1M input tokens):
+**Free.** Uses `gemini-1.5-flash` via Google AI Studio free tier:
+- 1,000,000 tokens/day
+- 15 requests/minute
 
-- Average 2-hour podcast transcript ≈ 25,000 words ≈ ~33k tokens
-- Cost per episode: ~$0.10–$0.15
-- 9 podcasters × ~2 new episodes/week = ~18 episodes/week → ~$1.80–$2.70/week
-- Running weekly: ~$7–11/month
+A 2-hour podcast transcript is ~25,000 words (~33k tokens). You could process ~30 episodes/day before hitting the free limit. Weekly runs across all 9 podcasts will use a small fraction of the daily allowance.
 
-To reduce cost: set `processing.max_transcript_chars` lower in `config.yaml`, or use `claude-haiku-4-5` model.
+Get your free API key at [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) — no billing required.
 
 ## Notifications
 

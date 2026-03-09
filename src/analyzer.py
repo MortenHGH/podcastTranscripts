@@ -1,6 +1,6 @@
 import json
 import re
-import anthropic
+import google.generativeai as genai
 
 
 SYSTEM_PROMPT = """You are an expert health, fitness, and longevity advisor analyzing podcast transcripts.
@@ -42,9 +42,15 @@ Return ONLY this JSON structure (no markdown, no explanation):
 
 class Analyzer:
     def __init__(self, config: dict):
-        self.client = anthropic.Anthropic(api_key=config["anthropic"]["api_key"])
-        self.model = config["anthropic"]["model"]
-        self.max_tokens = config["anthropic"]["max_tokens"]
+        genai.configure(api_key=config["gemini"]["api_key"])
+        self.model = genai.GenerativeModel(
+            model_name=config["gemini"]["model"],
+            system_instruction=SYSTEM_PROMPT,
+            generation_config=genai.types.GenerationConfig(
+                max_output_tokens=config["gemini"]["max_tokens"],
+                temperature=0.2,
+            ),
+        )
 
     def analyze(self, episode: dict, transcript: str) -> dict | None:
         prompt = USER_PROMPT_TEMPLATE.format(
@@ -55,20 +61,10 @@ class Analyzer:
         )
 
         try:
-            response = self.client.messages.create(
-                model=self.model,
-                max_tokens=self.max_tokens,
-                system=SYSTEM_PROMPT,
-                messages=[{"role": "user", "content": prompt}],
-            )
-            raw = response.content[0].text.strip()
-            return self._parse_json(raw)
-
-        except anthropic.APIError as e:
-            print(f"    Claude API error: {e}")
-            return None
+            response = self.model.generate_content(prompt)
+            return self._parse_json(response.text)
         except Exception as e:
-            print(f"    Unexpected analyzer error: {e}")
+            print(f"    Gemini API error: {e}")
             return None
 
     def _parse_json(self, text: str) -> dict | None:
@@ -80,12 +76,11 @@ class Analyzer:
         try:
             return json.loads(text)
         except json.JSONDecodeError:
-            # Try to find a JSON object in the text
             match = re.search(r"\{.*\}", text, re.DOTALL)
             if match:
                 try:
                     return json.loads(match.group())
                 except Exception:
                     pass
-            print("    ERROR: Could not parse JSON from Claude response.")
+            print("    ERROR: Could not parse JSON from Gemini response.")
             return None

@@ -1,6 +1,6 @@
-anthropic:
-  api_key: "${ANTHROPIC_API_KEY}"   # Set via environment variable
-  model: "claude-sonnet-4-6"
+gemini:
+  api_key: "${GEMINI_API_KEY}"      # Set via environment variable — free key at aistudio.google.com
+  model: "gemini-1.5-flash"         # Free tier: 1M tokens/day, 15 req/min
   max_tokens: 8192
 
 ntfy:

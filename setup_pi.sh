@@ -25,7 +25,7 @@ pip install -r requirements.txt
 if [ ! -f .env ]; then
     cp .env.example .env
     echo ""
-    echo "  ⚠️  Edit .env and add your ANTHROPIC_API_KEY before running."
+    echo "  ⚠️  Edit .env and add your GEMINI_API_KEY before running."
     echo ""
 fi
 
@@ -45,7 +45,8 @@ echo ""
 echo "=== Setup complete ==="
 echo ""
 echo "Next steps:"
-echo "  1. Edit .env and set ANTHROPIC_API_KEY=sk-ant-..."
+echo "  1. Edit .env and set GEMINI_API_KEY=AIza-..."
+echo "     (Get a free key at: https://aistudio.google.com/app/apikey)"
 echo "  2. Edit config.yaml — set ntfy.topic to your private topic name"
 echo "  3. Install ntfy on your phone: https://ntfy.sh"
 echo "     Subscribe to: ntfy.sh/<your-topic>"
