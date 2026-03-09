@@ -1,0 +1,87 @@
+anthropic:
+  api_key: "${ANTHROPIC_API_KEY}"   # Set via environment variable
+  model: "claude-sonnet-4-6"
+  max_tokens: 8192
+
+ntfy:
+  server: "https://ntfy.sh"
+  topic: "podcast-intelligence"     # Change this to your private topic name
+
+feeds:
+  - name: "Huberman Lab"
+    rss: "https://feeds.megaphone.fm/hubermanlab"
+    youtube_channel: "@hubermanlab"
+    website: "https://www.hubermanlab.com"
+    transcript_strategy: "youtube"  # options: youtube | website | skip
+    slug: "huberman_lab"
+
+  - name: "The Drive - Peter Attia"
+    rss: "https://rss.libsyn.com/shows/121729/destinations/713489.xml"
+    youtube_channel: "@PeterAttiaMD"
+    website: "https://peterattiamd.com"
+    transcript_strategy: "youtube"
+    slug: "peter_attia"
+
+  - name: "FoundMyFitness - Rhonda Patrick"
+    rss: "https://podcast.foundmyfitness.com/rss.xml"
+    youtube_channel: "@foundmyfitness"
+    website: "https://www.foundmyfitness.com"
+    transcript_strategy: "website"  # Free transcripts on episode pages
+    transcript_css_selector: ".episode-transcript, .transcript-content, article"
+    slug: "rhonda_patrick"
+
+  - name: "Bryan Johnson Podcast"
+    rss: "https://feeds.megaphone.fm/bryanjohnsonpodcast"
+    youtube_channel: "@bryanjohnson_"
+    website: "https://blueprint.bryanjohnson.com"
+    transcript_strategy: "youtube"
+    slug: "bryan_johnson"
+
+  - name: "Dr. Layne Norton"
+    rss: "https://feeds.captivate.fm/the-dr-layne-norton-podcast/"
+    youtube_channel: "@biolayne1"
+    website: "https://biolayne.com"
+    transcript_strategy: "youtube"
+    slug: "layne_norton"
+
+  - name: "Renaissance Periodization - Dr. Mike Israetel"
+    rss: "https://rppodcast.libsyn.com/rss"
+    youtube_channel: "@renaissanceperiodization"
+    website: "https://rpstrength.com"
+    transcript_strategy: "youtube"
+    slug: "rp_strength"
+
+  - name: "Mind Pump"
+    rss: "https://mindpump.libsyn.com/rss"
+    youtube_channel: "@MindPumpShow"
+    website: "https://mindpumppodcast.com"
+    transcript_strategy: "youtube"
+    slug: "mind_pump"
+
+  - name: "Ben Greenfield"
+    rss: "https://www.omnycontent.com/d/playlist/e58478bf-2dc2-4cb0-b7e9-afb301219b9a/3e7cc436-2b1b-42c0-9170-afc701069980/5ba357f9-00a2-4cfb-ad41-afc7010699a1/podcast.rss"
+    youtube_channel: "@bengreenfieldlife"
+    website: "https://bengreenfieldlife.com"
+    transcript_strategy: "website"
+    transcript_base_url: "https://bengreenfieldlife.com/transcripts/"
+    transcript_css_selector: ".entry-content, .post-content, article"
+    slug: "ben_greenfield"
+
+  - name: "The Human Upgrade - Dave Asprey"
+    rss: "https://rss.art19.com/human-upgrade"
+    youtube_channel: "@DaveAspreyBPR"
+    website: "https://daveasprey.com"
+    transcript_strategy: "youtube"
+    slug: "dave_asprey"
+
+processing:
+  max_transcript_chars: 200000     # ~50k tokens — truncates very long episodes
+  min_episode_duration_minutes: 20  # Skip short clips/ads
+  youtube_search_results: 3         # Number of results to check when searching YouTube
+  request_timeout_seconds: 30
+
+output:
+  base_dir: "output"
+  episodes_dir: "output/episodes"
+  master_summary: "output/MASTER_SUMMARY.md"
+  data_dir: "data"
